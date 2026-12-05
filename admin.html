@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b33">
+  <link rel="icon" type="image/jpeg" href="HSSV logo.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Admin Dashboard — Haindava Samudaya Sauhruda Vedhi</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Return to community dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="HSSV logo.png" alt="">
+      </span>
+      <span class="brand-copy"><span class="brand-name">HAINDAVA SAMUDAYA<br>SAUHRUDA VEDHI</span><span class="brand-caption">ADMIN CONSOLE</span></span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="back-link" id="adminSignOut" type="button" hidden>Sign out</button>
+      <a class="back-link" href="index.html">← Community dashboard</a>
+    </div>
+  </header>
+  <section class="gate" id="setupRequired" aria-labelledby="setupTitle">
+    <div class="eyebrow">Admin portal</div>
+    <h1 id="setupTitle">Access setup required</h1>
+    <p>The admin dashboard is disabled until Supabase authentication and an administrator access record are configured. This page will not show admin tools without a verified administrator sign-in.</p>
+    <p class="gate-help">Next steps: create a Supabase project, configure its URL and publishable key in this page’s setup block, create the administrator’s Auth user, and run <a href="supabase-admin-access.sql">the access setup SQL</a>. Host this site over HTTPS before enabling sign-in.</p>
+  </section>
+  <section class="gate" id="loginPanel" aria-labelledby="loginTitle" hidden>
+    <div class="eyebrow">Administrator access</div>
+    <h1 id="loginTitle">Sign in</h1>
+    <p>Use the administrator account authorized for this community.</p>
+    <form class="login-form" id="adminLoginForm">
+      <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in securely</button>
+    </form>
+    <p class="gate-error" id="loginStatus" role="status" aria-live="polite" hidden></p>
+  </section>
+  <main id="adminDashboard" hidden>
+    <div class="intro">
+      <div class="eyebrow">Community management</div>
+      <h1>Admin dashboard</h1>
+      <p>Review locally saved records and manage this browser’s community content.</p>
+    </div>
+    <div class="warning"><strong>Local prototype only — no access control:</strong> anyone who opens this page’s URL can use the admin tools. Records are stored only in this browser and are not shared or backed up. Do not use this dashboard for real member data.</div>
+    <p class="status" id="adminStatus" role="status" aria-live="polite" hidden></p>
+    <section class="stats" aria-label="Local records summary">
+      <article class="stat"><div class="stat-label">Samashwasam applications</div><div class="stat-value" id="membershipCount">0</div></article>
+      <article class="stat"><div class="stat-label">Marriage profiles</div><div class="stat-value" id="marriageCount">0</div></article>
+      <article class="stat"><div class="stat-label">Opinions &amp; Suggestions</div><div class="stat-value" id="discussionCount">0</div></article>
+      <article class="stat"><div class="stat-label">Managed activities</div><div class="stat-value" id="activityCount">0</div></article>
+      <article class="stat"><div class="stat-label">Member records</div><div class="stat-value" id="memberCount">0</div></article>
+    </section>
+    <div class="grid">
+      <section class="panel" aria-labelledby="membershipTitle">
+        <div class="panel-heading"><div><h2 id="membershipTitle">Samashwasam applications</h2><p>Applications saved in this browser.</p></div></div>
+        <div class="record-list" id="membershipList"></div>
+      </section>
+      <section class="panel" aria-labelledby="marriageTitle">
+        <div class="panel-heading"><div><h2 id="marriageTitle">Marriage profiles</h2><p>Locally saved profile details.</p></div></div>
+        <div class="record-list" id="marriageList"></div>
+      </section>
+      <section class="panel" aria-labelledby="discussionTitle">
+        <div class="panel-heading"><div><h2 id="discussionTitle">Opinions &amp; Suggestions</h2><p>Review and remove private member submissions.</p></div></div>
+        <div class="record-list" id="discussionList"></div>
+      </section>
+      <section class="panel" aria-labelledby="activitiesTitle">
+        <div class="panel-heading"><div><h2 id="activitiesTitle">Activities and announcements</h2><p>Create local-only content for this browser.</p></div></div>
+        <h3 class="section-label">Add an activity</h3>
+        <form class="inline-form" id="activityForm">
+          <input name="title" type="text" maxlength="120" placeholder="Activity name" aria-label="Activity name" required>
+          <select name="category" aria-label="Activity category" required><option value="">Choose category</option><option>Social</option><option>Wellness</option><option>Community</option></select>
+          <input name="date" type="date" aria-label="Activity date" required>
+          <input name="time" type="text" maxlength="60" placeholder="Time (for example, 6:00 PM)" aria-label="Activity time" required>
+          <input name="location" type="text" maxlength="120" placeholder="Location" aria-label="Activity location" required>
+          <button type="submit">Add activity</button>
+        </form>
+        <div class="record-list" id="activityList"></div>
+        <h3 class="section-label">Add an announcement</h3>
+        <form class="inline-form" id="announcementForm">
+          <input name="title" type="text" maxlength="120" placeholder="Announcement title" aria-label="Announcement title" required>
+          <textarea name="body" maxlength="1000" placeholder="Announcement details" aria-label="Announcement details" required></textarea>
+          <button type="submit">Add announcement</button>
+        </form>
+        <div class="record-list" id="announcementList"></div>
+      </section>
+      <section class="panel" aria-labelledby="membersTitle">
+        <div class="panel-heading"><div><h2 id="membersTitle">Member records</h2><p>Local contact records only; these are not login accounts.</p></div></div>
+        <form class="inline-form" id="memberForm">
+          <input name="name" type="text" maxlength="100" placeholder="Full name" aria-label="Member full name" required>
+          <input name="email" type="email" maxlength="254" placeholder="Email address" aria-label="Member email address" required>
+          <button type="submit">Add member record</button>
+        </form>
+        <div class="record-list" id="memberList"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module">
+    // Local preview mode is not administrator authentication. Disable it only after
+    // Supabase and the administrator allowlist have been configured.
+    const LOCAL_PROTOTYPE_MODE = true;
+    const SUPABASE_URL = "";
+    const SUPABASE_PUBLISHABLE_KEY = "";
+    const setupRequired = document.getElementById("setupRequired");
+    const loginPanel = document.getElementById("loginPanel");
+    const loginForm = document.getElementById("adminLoginForm");
+    const loginStatus = document.getElementById("loginStatus");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const signOutButton = document.getElementById("adminSignOut");
+
+    function showLoginStatus(message) {
+      loginStatus.textContent = message;
+      loginStatus.hidden = !message;
+    }
+
+    async function showDashboardForAdmin(session, supabase) {
+      const { data, error } = await supabase
+        .from("hssv_admin_users")
+        .select("user_id")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+
+      if (error) {
+        showLoginStatus(`Could not verify administrator access. ${error.message}`);
+        return false;
+      }
+      if (!data) {
+        await supabase.auth.signOut();
+        showLoginStatus("This account is not authorized to use the admin dashboard.");
+        return false;
+      }
+
+      setupRequired.hidden = true;
+      loginPanel.hidden = true;
+      adminDashboard.hidden = false;
+      signOutButton.hidden = false;
+      initializeAdminDashboard();
+      return true;
+    }
+
+    async function startAdminAccess() {
+      if (LOCAL_PROTOTYPE_MODE) {
+        setupRequired.hidden = true;
+        loginPanel.hidden = true;
+        adminDashboard.hidden = false;
+        initializeAdminDashboard();
+        return;
+      }
+
+      if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+        return;
+      }
+
+      setupRequired.hidden = true;
+      loginPanel.hidden = false;
+      try {
+        const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+        const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+
+        loginForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!loginForm.reportValidity()) return;
+          const submitButton = loginForm.querySelector("button[type=submit]");
+          submitButton.disabled = true;
+          showLoginStatus("");
+          try {
+            const formData = new FormData(loginForm);
+            const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+              email: formData.get("email").trim(),
+              password: formData.get("password")
+            });
+            if (signInError) throw signInError;
+            if (!signInData.session) throw new Error("Supabase did not return an authenticated session.");
+            await showDashboardForAdmin(signInData.session, supabase);
+          } catch (error) {
+            showLoginStatus(`Sign-in failed. ${error instanceof Error ? error.message : "Please try again."}`);
+          } finally {
+            loginForm.reset();
+            submitButton.disabled = false;
+          }
+        });
+
+        signOutButton.addEventListener("click", async () => {
+          signOutButton.disabled = true;
+          const { error: signOutError } = await supabase.auth.signOut();
+          if (signOutError) {
+            showLoginStatus(`Could not sign out. ${signOutError.message}`);
+            signOutButton.disabled = false;
+            return;
+          }
+          window.location.reload();
+        });
+
+        if (data.session) {
+          await showDashboardForAdmin(data.session, supabase);
+        }
+      } catch (error) {
+        showLoginStatus(`Could not connect to Supabase. ${error instanceof Error ? error.message : "Check the project configuration."}`);
+      }
+    }
+
+    function initializeAdminDashboard() {
+    const keys = {
+      membership: "hssvMembershipApplication",
+      marriage: "hssvMarriageProfile",
+      discussion: "hssvDiscussionPosts",
+      activities: "hssvAdminActivities",
+      announcements: "hssvAdminAnnouncements",
+      members: "hssvAdminMembers"
+    };
+
+    function showStatus(message, isError) {
+      const status = document.getElementById("adminStatus");
+      status.textContent = message;
+      status.classList.toggle("error", isError);
+      status.hidden = !message;
+    }
+
+    function readCollection(key, validator, label) {
+      const stored = window.localStorage.getItem(key);
+      const records = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(records) || !records.every(validator)) {
+        throw new Error(`${label} data has an invalid format.`);
+      }
+      return records;
+    }
+
+    function readMembershipApplications() {
+      const saved = window.localStorage.getItem(keys.membership);
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      const applications = Array.isArray(parsed) ? parsed : [parsed];
+      if (!applications.every((application) =>
+        application && typeof application.name === "string" && typeof application.email === "string"
+      )) {
+        throw new Error("Samashwasam application data has an invalid format.");
+      }
+      const ids = new Set();
+      return applications.map((application, index) => {
+        const id = typeof application.id === "string" && application.id ? application.id : `legacy-${index}`;
+        if (ids.has(id)) throw new Error("Samashwasam applications contain duplicate IDs.");
+        ids.add(id);
+        return { ...application, id };
+      });
+    }
+
+    function validDiscussion(post) {
+      return post
+        && typeof post.id === "string"
+        && typeof post.title === "string"
+        && typeof post.topic === "string"
+        && typeof post.body === "string"
+        && typeof post.author === "string"
+        && typeof post.createdAt === "string"
+        && Array.isArray(post.replies)
+        && post.replies.every((reply) => reply
+          && typeof reply.author === "string"
+          && typeof reply.body === "string"
+          && typeof reply.createdAt === "string");
+    }
+
+    function validMarriage(profile) {
+      const requiredStrings = ["name", "gender", "location", "education", "occupation", "community", "maritalStatus", "introduction"];
+      const validPhoto = profile && (profile.photoData === ""
+        || (typeof profile.photoData === "string" && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(profile.photoData)));
+      const validDateOfBirth = profile
+        && typeof profile.dateOfBirth === "string"
+        && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(profile.dateOfBirth)
+        && Number.isFinite(new Date(profile.dateOfBirth).getTime())
+        && new Date(profile.dateOfBirth).getTime() <= Date.now();
+      return profile
+        && requiredStrings.every((key) => typeof profile[key] === "string" && profile[key].trim().length > 0)
+        && validDateOfBirth
+        && Number.isInteger(profile.height)
+        && profile.height >= 50
+        && profile.height <= 250
+        && validPhoto;
+    }
+
+    function validActivity(item) {
+      return item
+        && typeof item.id === "string"
+        && typeof item.title === "string"
+        && ["Social", "Wellness", "Community"].includes(item.category)
+        && typeof item.date === "string"
+        && typeof item.time === "string"
+        && typeof item.location === "string";
+    }
+
+    function validAnnouncement(item) {
+      return item && typeof item.id === "string" && typeof item.title === "string"
+        && typeof item.body === "string" && typeof item.createdAt === "string";
+    }
+
+    function validMember(item) {
+      return item && typeof item.id === "string" && typeof item.name === "string"
+        && typeof item.email === "string";
+    }
+
+    function addEmpty(list, message) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = message;
+      list.append(empty);
+    }
+
+    function addRecord(list, titleText, descriptionText, action, id) {
+      const card = document.createElement("article");
+      card.className = "record";
+      const title = document.createElement("h3");
+      title.textContent = titleText;
+      const description = document.createElement("p");
+      description.textContent = descriptionText;
+      card.append(title, description);
+      if (action) {
+        const actions = document.createElement("div");
+        actions.className = "record-actions";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete";
+        remove.dataset.action = action;
+        if (id) remove.dataset.id = id;
+        remove.textContent = "Remove";
+        actions.append(remove);
+        card.append(actions);
+      }
+      list.append(card);
+    }
+
+    function addMembershipRecord(list, application) {
+      const card = document.createElement("article");
+      card.className = "record";
+      const title = document.createElement("h3");
+      title.textContent = application.name;
+      const description = document.createElement("p");
+      const aadhaar = application.aadhaar && application.aadhaar.name
+        ? `Aadhaar: ${application.aadhaar.name}`
+        : "";
+      const passportPhoto = application.passportPhoto && application.passportPhoto.name
+        ? `Passport-size photo: ${application.passportPhoto.name}`
+        : "";
+      const birthOrSslcCertificate = application.birthOrSslcCertificate && application.birthOrSslcCertificate.name
+        ? `Birth certificate / SSLC: ${application.birthOrSslcCertificate.name}`
+        : "";
+      const paymentProof = application.paymentProof && application.paymentProof.name
+        ? `Payment proof: ${application.paymentProof.name}`
+        : "";
+      description.textContent = [
+        application.applicationDate ? `Application date: ${application.applicationDate}` : "",
+        application.enrolledBy ? `Enrolled by: ${application.enrolledBy}` : "",
+        application.email,
+        application.phone,
+        application.gender ? `Gender: ${application.gender}` : "",
+        Number.isFinite(application.age) ? `Age: ${application.age}` : "",
+        application.dateOfBirth ? `DOB: ${application.dateOfBirth}` : "",
+        application.address ? `Address: ${application.address}` : "",
+        application.caste || application.Cast || application.subcommunity
+          ? `Caste: ${application.caste || application.Cast || application.subcommunity}`
+          : "",
+        Number.isFinite(application.familyMembers) ? `Family members: ${application.familyMembers}` : "",
+        Array.isArray(application.ageCategories) && application.ageCategories.length
+          ? `Age categories: ${application.ageCategories.join(", ")}`
+          : "",
+        application.religion ? `Religion: ${application.religion}` : "",
+        Array.isArray(application.education) && application.education.length
+          ? `Education: ${application.education.join(", ")}`
+          : "",
+        Array.isArray(application.occupation) && application.occupation.length
+          ? `Occupation: ${application.occupation.join(", ")}`
+          : "",
+        application.healthCondition ? `Health condition: ${application.healthCondition}` : "",
+        application.alternateContact ? `Alternative contact: ${application.alternateContact}` : "",
+        application.nomineeName ? `Nominee: ${application.nomineeName}` : "",
+        application.nomineeRelationship ? `Nominee relationship: ${application.nomineeRelationship}` : "",
+        application.nomineeDateOfBirth ? `Nominee DOB: ${application.nomineeDateOfBirth}` : "",
+        Number.isFinite(application.nomineeAge) ? `Nominee age: ${application.nomineeAge}` : "",
+        application.nomineePhone ? `Nominee phone: ${application.nomineePhone}` : "",
+        application.nomineeAddress ? `Nominee address: ${application.nomineeAddress}` : "",
+        aadhaar,
+        passportPhoto,
+        birthOrSslcCertificate,
+        paymentProof
+      ].filter(Boolean).join("\n");
+      card.append(title, description);
+
+      const officeDetails = application.officeDetails && typeof application.officeDetails === "object"
+        ? application.officeDetails
+        : {};
+      const form = document.createElement("form");
+      form.className = "office-use-form";
+      form.dataset.applicationId = application.id;
+      const fieldset = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = "For Office Use Only";
+      fieldset.append(legend);
+      const fields = document.createElement("div");
+      fields.className = "office-use-grid";
+
+      function addOfficeField(name, labelText, type, fullWidth) {
+        const label = document.createElement("label");
+        label.className = `office-use-field${fullWidth ? " full-width" : ""}`;
+        label.append(document.createTextNode(labelText));
+        const control = type === "textarea"
+          ? document.createElement("textarea")
+          : document.createElement("input");
+        if (type !== "textarea") control.type = type;
+        control.name = name;
+        if (type !== "date") control.maxLength = name === "remarks" ? 500 : 100;
+        const value = officeDetails[name];
+        control.value = typeof value === "string" ? value : "";
+        label.append(control);
+        fields.append(label);
+      }
+
+      addOfficeField("receivedOn", "Application Received on", "date");
+      addOfficeField("enrolledBy", "Enrolled by", "text");
+      addOfficeField("verifiedBy", "Verified by", "text");
+      addOfficeField("approvedBy", "Approved by", "text");
+      addOfficeField("membershipNo", "Membership No.", "text");
+      addOfficeField("receiptNo", "Receipt No.", "text");
+      addOfficeField("remarks", "Remarks", "textarea", true);
+      fieldset.append(fields);
+      form.append(fieldset);
+
+      const actions = document.createElement("div");
+      actions.className = "record-actions";
+      const save = document.createElement("button");
+      save.type = "submit";
+      save.textContent = "Save office details";
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete";
+      remove.dataset.action = "membership";
+      remove.dataset.id = application.id;
+      remove.textContent = "Remove";
+      actions.append(save, remove);
+      form.append(actions);
+      card.append(form);
+      list.append(card);
+    }
+
+    function showListError(list, message) {
+      addEmpty(list, message);
+    }
+
+    function loadDashboard() {
+      const errors = [];
+      const membershipList = document.getElementById("membershipList");
+      const marriageList = document.getElementById("marriageList");
+      const discussionList = document.getElementById("discussionList");
+      const activityList = document.getElementById("activityList");
+      const announcementList = document.getElementById("announcementList");
+      const memberList = document.getElementById("memberList");
+      [membershipList, marriageList, discussionList, activityList, announcementList, memberList].forEach((list) => list.replaceChildren());
+
+      let membershipCount = 0;
+      try {
+        const applications = readMembershipApplications();
+        membershipCount = applications.length;
+        applications.forEach((application) => addMembershipRecord(membershipList, application));
+        if (!applications.length) addEmpty(membershipList, "No Samashwasam applications saved in this browser.");
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : "Could not read the Samashwasam application.");
+        showListError(membershipList, "Could not read this application.");
+      }
+      document.getElementById("membershipCount").textContent = String(membershipCount);
+
+      let marriageCount = 0;
+      try {
+        const saved = window.localStorage.getItem(keys.marriage);
+        if (saved) {
+          const profile = JSON.parse(saved);
+          if (!validMarriage(profile)) throw new Error("Saved marriage profile has an invalid format.");
+          marriageCount = 1;
+          addRecord(marriageList, profile.name, `${profile.height} cm · ${profile.gender} · ${profile.community} · ${profile.location} · ${profile.maritalStatus}`, "marriage");
+          if (profile.photoData) {
+            const photo = document.createElement("img");
+            photo.className = "record-photo";
+            photo.alt = `Profile photo for ${profile.name}`;
+            photo.src = profile.photoData;
+            marriageList.lastElementChild.append(photo);
+          }
+        } else addEmpty(marriageList, "No marriage profile saved in this browser.");
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : "Could not read the marriage profile.");
+        showListError(marriageList, "Could not read this profile.");
+      }
+      document.getElementById("marriageCount").textContent = String(marriageCount);
+
+      try {
+        const posts = readCollection(keys.discussion, validDiscussion, "Discussion");
+        posts.forEach((post) => addRecord(discussionList, post.title, `${post.topic} · ${post.body}`, "discussion", post.id));
+        if (!posts.length) addEmpty(discussionList, "No opinions or suggestions saved in this browser.");
+        document.getElementById("discussionCount").textContent = String(posts.length);
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : "Could not read discussion threads.");
+        showListError(discussionList, "Could not read discussion threads.");
+        document.getElementById("discussionCount").textContent = "0";
+      }
+
+      try {
+        const activities = readCollection(keys.activities, validActivity, "Activity");
+        activities.forEach((item) => addRecord(activityList, item.title, `${item.category} · ${item.date} · ${item.time} · ${item.location}`, "activity", item.id));
+        if (!activities.length) addEmpty(activityList, "No additional activities created in this browser.");
+        document.getElementById("activityCount").textContent = String(activities.length);
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : "Could not read activities.");
+        showListError(activityList, "Could not read managed activities.");
+        document.getElementById("activityCount").textContent = "0";
+      }
+
+      try {
+        const announcements = readCollection(keys.announcements, validAnnouncement, "Announcement");
+        announcements.forEach((item) => addRecord(announcementList, item.title, item.body, "announcement", item.id));
+        if (!announcements.length) addEmpty(announcementList, "No additional announcements created in this browser.");
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : "Could not read announcements.");
+        showListError(announcementList, "Could not read managed announcements.");
+      }
+
+      try {
+        const members = readCollection(keys.members, validMember, "Member");
+        members.forEach((item) => addRecord(memberList, item.name, item.email, "member", item.id));
+        if (!members.length) addEmpty(memberList, "No local member records yet.");
+        document.getElementById("memberCount").textContent = String(members.length);
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : "Could not read member records.");
+        showListError(memberList, "Could not read member records.");
+        document.getElementById("memberCount").textContent = "0";
+      }
+
+      showStatus(errors.join(" "), errors.length > 0);
+    }
+
+    function createId() {
+      return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+
+    function addCollectionItem(key, validator, label, record) {
+      try {
+        const records = readCollection(key, validator, label);
+        window.localStorage.setItem(key, JSON.stringify([record, ...records]));
+        loadDashboard();
+        showStatus(`${label} was saved in this browser.`, false);
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showStatus(`Could not save this ${label.toLowerCase()}.${detail}`, true);
+      }
+    }
+
+    document.getElementById("activityForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      addCollectionItem(keys.activities, validActivity, "Activity", {
+        id: createId(),
+        title: data.get("title").trim(),
+        category: data.get("category"),
+        date: data.get("date"),
+        time: data.get("time").trim(),
+        location: data.get("location").trim()
+      });
+      form.reset();
+    });
+
+    document.getElementById("announcementForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      addCollectionItem(keys.announcements, validAnnouncement, "Announcement", {
+        id: createId(),
+        title: data.get("title").trim(),
+        body: data.get("body").trim(),
+        createdAt: new Date().toISOString()
+      });
+      form.reset();
+    });
+
+    document.getElementById("memberForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      addCollectionItem(keys.members, validMember, "Member record", {
+        id: createId(),
+        name: data.get("name").trim(),
+        email: data.get("email").trim()
+      });
+      form.reset();
+    });
+
+    document.getElementById("membershipList").addEventListener("submit", (event) => {
+      if (!(event.target instanceof HTMLFormElement) || !event.target.matches(".office-use-form")) return;
+      event.preventDefault();
+      const form = event.target;
+      const applicationId = form.dataset.applicationId;
+      try {
+        const applications = readMembershipApplications();
+        const application = applications.find((item) => item.id === applicationId);
+        if (!application) throw new Error("The Samashwasam application could not be found.");
+        const data = new FormData(form);
+        application.officeDetails = {
+          receivedOn: data.get("receivedOn").trim(),
+          enrolledBy: data.get("enrolledBy").trim(),
+          verifiedBy: data.get("verifiedBy").trim(),
+          approvedBy: data.get("approvedBy").trim(),
+          membershipNo: data.get("membershipNo").trim(),
+          receiptNo: data.get("receiptNo").trim(),
+          remarks: data.get("remarks").trim()
+        };
+        window.localStorage.setItem(keys.membership, JSON.stringify(applications));
+        loadDashboard();
+        showStatus(`Office-use details saved for ${application.name}.`, false);
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showStatus(`Could not save office-use details.${detail}`, true);
+      }
+    });
+
+    document.querySelector(".grid").addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const title = button.closest(".record").querySelector("h3").textContent;
+      if (!window.confirm(`Remove "${title}" from this browser?`)) return;
+      const action = button.dataset.action;
+      try {
+        if (action === "membership") {
+          const applications = readMembershipApplications();
+          const remaining = applications.filter((application) => application.id !== button.dataset.id);
+          if (remaining.length === applications.length) throw new Error("Samashwasam application could not be found.");
+          window.localStorage.setItem(keys.membership, JSON.stringify(remaining));
+        } else if (action === "marriage") {
+          window.localStorage.removeItem(keys[action]);
+        } else {
+          const details = {
+            discussion: [keys.discussion, validDiscussion, "Discussion"],
+            activity: [keys.activities, validActivity, "Activity"],
+            announcement: [keys.announcements, validAnnouncement, "Announcement"],
+            member: [keys.members, validMember, "Member record"]
+          }[action];
+          if (!details) throw new Error("Unknown admin action.");
+          const [key, validator, label] = details;
+          const records = readCollection(key, validator, label);
+          const remaining = records.filter((record) => record.id !== button.dataset.id);
+          if (remaining.length === records.length) throw new Error(`${label} could not be found.`);
+          window.localStorage.setItem(key, JSON.stringify(remaining));
+        }
+        loadDashboard();
+        showStatus(`${title} was removed from this browser.`, false);
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showStatus(`Could not remove this record.${detail}`, true);
+      }
+    });
+
+    loadDashboard();
+    }
+
+    startAdminAccess();
+  </script>
+</body>
+</html>

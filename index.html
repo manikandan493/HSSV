@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b33">
+  <link rel="icon" type="image/png" href="HSSV logo.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Haindava Samudaya Sauhruda Vedhi — Community</title>
+</head>
+<body>
+  <div class="app">
+    <button class="sidebar-logo-toggle" id="sidebarLogoToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <img src="HSSV logo.png" alt="">
+      <span class="collapsed-brand-name">HAINDAVA SAMUDAYA SAUHRUDA VEDHI</span>
+    </button>
+    <aside class="sidebar" aria-label="Main navigation">
+      <button class="brand" id="sidebarBrand" type="button" aria-label="Close navigation" aria-expanded="true">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="HSSV logo.png" alt="">
+        </span>
+        <span class="brand-copy"><span class="brand-name">HAINDAVA SAMUDAYA<br>SAUHRUDA VEDHI</span><span class="brand-caption">COMMUNITY</span></span>
+      </button>
+      <div class="nav-label">Community</div>
+      <nav class="nav-list" aria-label="Community">
+        <button class="nav-link active" type="button" data-page="overview" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span>Overview</span></button>
+        <button class="nav-link" type="button" data-page="membership"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2m4-13v6m-3-3h6"/></svg></span><span>Samashwasam</span></button>
+        <button class="nav-link" type="button" data-page="marriage"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span><span>Marriage Membership</span></button>
+        <button class="nav-link" type="button" data-page="discussion"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-4.1a7.5 7.5 0 1 1 14.2-4.4Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span>Opinions &amp; Suggestions</span></button>
+        <button class="nav-link" type="button" data-page="about"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><span>About</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="help-card"><strong>Making a difference</strong><p>A little help goes a long way in our community.</p><button type="button" class="notice-action">Explore volunteering →</button></div>
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">JD</span>
+        <span class="profile-info"><span class="profile-name">Jordan Davis</span></span>
+        <span class="profile-more" aria-hidden="true">···</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Community</span><span aria-hidden="true"> &nbsp;/&nbsp; </span><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="top-actions">
+          <label class="search" id="activitySearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" type="search" placeholder="Search activities..." aria-label="Search activities"></label>
+          <div class="notification-control">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+              <span class="notification-dot" id="notificationDot" hidden></span>
+            </button>
+            <section class="notification-panel" id="notificationPanel" aria-labelledby="notificationTitle" hidden>
+              <div class="notification-panel-heading">
+                <h2 id="notificationTitle">Notifications</h2>
+                <button class="notification-mark-read" id="markNotificationsRead" type="button">Mark all read</button>
+              </div>
+              <div class="notification-list" id="notificationList" aria-live="polite"></div>
+            </section>
+          </div>
+        </div>
+      </header>
+
+      <div class="content" id="overviewPage">
+        <section class="welcome" aria-labelledby="welcomeTitle">
+          <div>
+            <h1 id="welcomeTitle"><span class="welcome-title-line">HAINDAVA SAMUDAYA</span><span>SAUHRUDA VEDHI</span></h1>
+            <p lang="ml">ഹൈന്ദവ സമുദായത്തിന്റെ ഐക്യവും സംസ്കാരവും പൈതൃകവും പങ്കുവെക്കുന്ന കൂട്ടായ്മ.</p>
+          </div>
+          <button class="primary-button notice-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Share an activity</button>
+        </section>
+
+        <section class="subcommunities" aria-labelledby="subcommunitiesTitle">
+          <h2 id="subcommunitiesTitle">Communities</h2>
+          <ul class="subcommunity-list">
+            <li class="subcommunity-card">Ezhava / Thiyya</li>
+            <li class="subcommunity-card">Viswakarma</li>
+            <li class="subcommunity-card">Dheevara</li>
+            <li class="subcommunity-card">Kusavan</li>
+            <li class="subcommunity-card">Nadar</li>
+            <li class="subcommunity-card">Yadava</li>
+            <li class="subcommunity-card">Kudumbi</li>
+            <li class="subcommunity-card">Chetty</li>
+            <li class="subcommunity-card">Devanga</li>
+            <li class="subcommunity-card">Ezhuthachan</li>
+            <li class="subcommunity-card">Gounder</li>
+            <li class="subcommunity-card">Kanisu</li>
+            <li class="subcommunity-card">Kuruba</li>
+            <li class="subcommunity-card">Maravan</li>
+          </ul>
+        </section>
+
+        <section class="stats" aria-label="Community at a glance">
+          <article class="stat-card">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+            <div><div class="stat-label">Community members</div><div class="stat-value">248</div><div class="stat-note"><b>+12</b> joined this month</div></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+            <div><div class="stat-label">Activities this month</div><div class="stat-value">18</div><div class="stat-note"><b>4 coming up</b> this week</div></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+            <div><div class="stat-label">Volunteer hours</div><div class="stat-value">126</div><div class="stat-note"><b>+18%</b> from last month</div></div>
+          </article>
+        </section>
+
+        <div class="layout">
+          <div class="column">
+            <section class="panel" aria-labelledby="activitiesTitle">
+              <div class="panel-heading">
+                <div><h2 id="activitiesTitle">Upcoming activities</h2><div class="heading-sub">Good things happen when we come together.</div></div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <select class="filter" id="categoryFilter" aria-label="Filter activities">
+                    <option value="all">All activities</option><option value="Social">Social</option><option value="Wellness">Wellness</option><option value="Community">Community</option>
+                  </select>
+                  <button class="text-button notice-action" type="button">View all</button>
+                </div>
+              </div>
+              <div class="event-list" id="eventList">
+                <article class="event-card" data-category="Social" data-search="harvest supper dinner social dining hall">
+                  <div class="date-tile"><span>Dec</span><strong>3</strong></div>
+                  <div>
+                    <h3 class="event-title">Harvest supper &amp; good company</h3>
+                    <div class="event-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6:00 PM – 8:00 PM</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Garden Dining Room</span></div>
+                  </div>
+                  <div class="event-action"><button class="join-button" type="button" aria-pressed="false">Join event</button></div>
+                </article>
+                <article class="event-card" data-category="Wellness" data-search="morning yoga stretch wellness studio">
+                  <div class="date-tile"><span>Dec</span><strong>5</strong></div>
+                  <div>
+                    <h3 class="event-title">Saturday morning yoga</h3>
+                    <div class="event-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9:00 AM – 10:00 AM</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Wellness Studio</span></div>
+                  </div>
+                  <div class="event-action"><button class="join-button" type="button" aria-pressed="false">Join event</button></div>
+                </article>
+                <article class="event-card" data-category="Community" data-search="community garden planting volunteer outdoors">
+                  <div class="date-tile"><span>Dec</span><strong>6</strong></div>
+                  <div>
+                    <h3 class="event-title">Community garden planting day</h3>
+                    <div class="event-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:30 AM – 12:30 PM</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Courtyard Garden</span></div>
+                  </div>
+                  <div class="event-action"><button class="join-button" type="button" aria-pressed="false">Join event</button></div>
+                </article>
+                <div class="empty-state" id="emptyState" hidden>No activities match your search. Try another name or category.</div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="announcementsTitle">
+              <div class="panel-heading"><div><h2 id="announcementsTitle">Community announcements</h2><div class="heading-sub">A few notes from our community.</div></div><button class="text-button notice-action" type="button">See all</button></div>
+              <div class="announce-list" id="announcementList">
+                <article class="announce">
+                  <span class="announce-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <div><h3 class="announce-title">A friendly reminder: lobby refresh</h3><p class="announce-copy">The main lobby will be getting a little refresh on Friday. Please use the east entrance between 9 AM and noon.</p><div class="announce-time">Management team · 2 hours ago</div></div>
+                </article>
+                <article class="announce">
+                  <span class="announce-icon" style="background:#edf1f8;color:#576c91"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                  <div><h3 class="announce-title">Lost &amp; found: a set of keys</h3><p class="announce-copy">A set of keys was found near the mailroom this morning. They’re safe at the front desk if they’re yours.</p><div class="announce-time">Martha L. · Yesterday</div></div>
+                </article>
+                <article class="announce">
+                  <span class="announce-icon" style="background:#eaf3ed;color:#5a896d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 10c0-4 3-7 8-7 0 5-3 8-8 8"/></svg></span>
+                  <div><h3 class="announce-title">Our herb garden is ready to enjoy</h3><p class="announce-copy">Fresh basil, rosemary, and mint are ready to pick. Help yourself—and please leave some for others!</p><div class="announce-time">Garden committee · Monday</div></div>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <div class="column right-column">
+            <section class="panel calendar-panel" aria-labelledby="calendarTitle">
+              <div class="calendar-head">
+                <div><h2 id="calendarTitle">December 2026</h2><div class="heading-sub">A little something to look forward to.</div></div>
+                <div class="month-switch"><button type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>
+              </div>
+              <div class="calendar-grid" role="grid" aria-label="December 2026 calendar">
+                <span class="weekday">Su</span><span class="weekday">Mo</span><span class="weekday">Tu</span><span class="weekday">We</span><span class="weekday">Th</span><span class="weekday">Fr</span><span class="weekday">Sa</span>
+                <span class="day muted">29</span><span class="day muted">30</span><span class="day today">1</span><span class="day">2</span><span class="day has-event">3</span><span class="day">4</span><span class="day has-event">5</span>
+                <span class="day has-event">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span>
+                <span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span>
+                <span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span>
+                <span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day">31</span><span class="day muted">1</span><span class="day muted">2</span>
+              </div>
+              <div class="calendar-key"><i></i> Activities happening on this day</div>
+            </section>
+          </div>
+        </div>
+        <div class="footer-note">HAINDAVA SAMUDAYA SAUHRUDA VEDHI <span aria-hidden="true">✦</span> Together, a stronger community</div>
+      </div>
+      <section class="content" id="membershipPage" aria-labelledby="membershipTitle" hidden>
+        <div class="membership-intro">
+          <div class="eyebrow">Join our community</div>
+          <h1 id="membershipTitle">Samashwasam application</h1>
+          <p>Share your details to apply for Samashwasam in Haindava Samudaya Sauhruda Vedhi.</p>
+        </div>
+        <div class="membership-layout">
+          <section class="panel" aria-labelledby="applicationFormTitle">
+            <div class="panel-heading">
+              <div><h2 id="applicationFormTitle">Your application</h2><div class="heading-sub">Fields marked required must be completed.</div></div>
+            </div>
+            <form class="membership-form" id="membershipForm">
+              <fieldset class="application-fieldset full-width">
+                <legend>Application Details</legend>
+                <div class="application-field-grid">
+                  <div class="form-field">
+                    <label for="applicationDate">Date</label>
+                    <input id="applicationDate" name="applicationDate" type="date">
+                  </div>
+                  <div class="form-field">
+                    <label for="enrolledBy">Enrolled by <span aria-hidden="true">*</span></label>
+                    <input id="enrolledBy" name="enrolledBy" type="text" maxlength="100" required>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="application-fieldset full-width">
+                <legend>Personal / Family Details</legend>
+                <div class="application-field-grid">
+                  <div class="form-field">
+                    <label for="memberName">Full name <span aria-hidden="true">*</span></label>
+                    <input id="memberName" name="name" type="text" autocomplete="name" required maxlength="100">
+                  </div>
+                  <div class="form-field">
+                    <label for="memberGender">Gender <span aria-hidden="true">*</span></label>
+                    <select id="memberGender" name="gender" required>
+                      <option value="">Select gender</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="memberEmail">Email address <span aria-hidden="true">*</span></label>
+                    <input id="memberEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+                  </div>
+                  <div class="form-field">
+                    <label for="memberPhone">Contact number</label>
+                    <input id="memberPhone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+                  </div>
+                  <div class="form-field">
+                    <label for="memberAge">Age <span aria-hidden="true">*</span></label>
+                    <input id="memberAge" name="age" type="number" min="1" max="120" required inputmode="numeric">
+                  </div>
+                  <div class="form-field">
+                    <label for="memberDateOfBirth">Date of birth <span aria-hidden="true">*</span></label>
+                    <input id="memberDateOfBirth" name="dateOfBirth" type="date" required>
+                  </div>
+                  <div class="form-field full-width">
+                    <label for="memberAddress">Address <span aria-hidden="true">*</span></label>
+                    <textarea id="memberAddress" name="address" autocomplete="street-address" required maxlength="500"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="memberCaste">Caste</label>
+                    <input id="memberCaste" name="caste" type="text" maxlength="100">
+                  </div>
+                  <div class="form-field">
+                    <label for="familyMembers">Number of family members <span aria-hidden="true">*</span></label>
+                    <input id="familyMembers" name="familyMembers" type="number" min="1" max="100" required inputmode="numeric">
+                  </div>
+                  <fieldset class="form-choice-field full-width">
+                    <legend>Age category of family members</legend>
+                    <div class="form-choice-group">
+                      <label><input name="ageCategories" type="checkbox" value="Under 18"> Under 18</label>
+                      <label><input name="ageCategories" type="checkbox" value="Up to 25"> Up to 25</label>
+                      <label><input name="ageCategories" type="checkbox" value="Up to 40"> Up to 40</label>
+                      <label><input name="ageCategories" type="checkbox" value="Up to 60"> Up to 60</label>
+                      <label><input name="ageCategories" type="checkbox" value="Above 60"> Above 60</label>
+                    </div>
+                  </fieldset>
+                  <div class="form-field">
+                    <label for="memberReligion">Religion <span aria-hidden="true">*</span></label>
+                    <select id="memberReligion" name="religion" required>
+                      <option value="">Select religion</option>
+                      <option>Hindu</option>
+                      <option>Other</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                  </div>
+                  <fieldset class="form-choice-field full-width">
+                    <legend>Educational details</legend>
+                    <div class="form-choice-group">
+                      <label><input name="education" type="checkbox" value="Professional"> Professional</label>
+                      <label><input name="education" type="checkbox" value="Post graduate"> Post graduate</label>
+                      <label><input name="education" type="checkbox" value="Graduate"> Graduate</label>
+                      <label><input name="education" type="checkbox" value="Technical Diploma / ITI"> Technical Diploma / ITI</label>
+                      <label><input name="education" type="checkbox" value="SSLC or above"> SSLC or above</label>
+                      <label><input name="education" type="checkbox" value="Other"> Other</label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="form-choice-field full-width">
+                    <legend>Type of occupation</legend>
+                    <div class="form-choice-group">
+                      <label><input name="occupation" type="checkbox" value="Professional"> Professional</label>
+                      <label><input name="occupation" type="checkbox" value="Government service"> Government service</label>
+                      <label><input name="occupation" type="checkbox" value="Self-employed"> Self-employed</label>
+                      <label><input name="occupation" type="checkbox" value="Private sector"> Private sector</label>
+                      <label><input name="occupation" type="checkbox" value="Agriculture"> Agriculture</label>
+                      <label><input name="occupation" type="checkbox" value="Business"> Business</label>
+                      <label><input name="occupation" type="checkbox" value="Culture / Arts"> Culture / Arts</label>
+                      <label><input name="occupation" type="checkbox" value="Sports"> Sports</label>
+                      <label><input name="occupation" type="checkbox" value="Other"> Other</label>
+                    </div>
+                  </fieldset>
+                  <div class="form-field full-width">
+                    <label for="healthCondition">Health condition</label>
+                    <textarea id="healthCondition" name="healthCondition" maxlength="500"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="alternateContact">Alternative contact number</label>
+                    <input id="alternateContact" name="alternateContact" type="tel" maxlength="30">
+                  </div>
+                  <div class="form-field">
+                    <label for="memberAadhaar">Upload Aadhaar <span aria-hidden="true">*</span></label>
+                    <input id="memberAadhaar" name="aadhaar" type="file" accept=".pdf,image/jpeg,image/png" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="passportPhoto">Passport-size photo <span aria-hidden="true">*</span></label>
+                    <input id="passportPhoto" name="passportPhoto" type="file" accept="image/jpeg,image/png,image/webp" required>
+                    <span class="form-file-help">JPG, PNG, or WebP image.</span>
+                  </div>
+                  <div class="form-field">
+                    <label for="birthOrSslcCertificate">Birth certificate or SSLC certificate <span aria-hidden="true">*</span></label>
+                    <input id="birthOrSslcCertificate" name="birthOrSslcCertificate" type="file" accept=".pdf,image/jpeg,image/png,application/pdf" required>
+                    <span class="form-file-help">Upload either one certificate as a PDF, JPG, or PNG.</span>
+                  </div>
+                  <div class="form-field">
+                    <label for="paymentProof">Payment proof <span aria-hidden="true">*</span></label>
+                    <input id="paymentProof" name="paymentProof" type="file" accept=".pdf,image/jpeg,image/png,application/pdf" required>
+                    <span class="form-file-help">Upload a payment receipt as a PDF, JPG, or PNG.</span>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="application-fieldset nominee-fieldset full-width">
+                <legend>Nominee Details</legend>
+                <div class="application-field-grid">
+                  <div class="form-field">
+                    <label for="nomineeName">Name <span aria-hidden="true">*</span></label>
+                    <input id="nomineeName" name="nomineeName" type="text" maxlength="100" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="nomineeRelationship">Relationship <span aria-hidden="true">*</span></label>
+                    <input id="nomineeRelationship" name="nomineeRelationship" type="text" maxlength="80" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="nomineeDateOfBirth">Date of birth <span aria-hidden="true">*</span></label>
+                    <input id="nomineeDateOfBirth" name="nomineeDateOfBirth" type="date" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="nomineeAge">Age <span aria-hidden="true">*</span></label>
+                    <input id="nomineeAge" name="nomineeAge" type="number" min="1" max="120" required inputmode="numeric">
+                  </div>
+                  <div class="form-field">
+                    <label for="nomineePhone">Mobile number <span aria-hidden="true">*</span></label>
+                    <input id="nomineePhone" name="nomineePhone" type="tel" maxlength="30" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="nomineeAddress">Address <span aria-hidden="true">*</span></label>
+                    <textarea id="nomineeAddress" name="nomineeAddress" maxlength="500" required></textarea>
+                  </div>
+                </div>
+              </fieldset>
+              <section class="application-plan full-width" aria-labelledby="planDetailsTitle">
+                <h3 id="planDetailsTitle">Plan Details</h3>
+                <dl>
+                  <div><dt>Duration</dt><dd>50 months+</dd></div>
+                  <div><dt>One-time donation</dt><dd>2,500/-</dd></div>
+                  <div><dt>Monthly subscription</dt><dd>100/-</dd></div>
+                  <div><dt>Life coverage</dt><dd>1,00,000/-</dd></div>
+                  <div><dt>Critical illness assist</dt><dd>Up to 50,000/-</dd></div>
+                  <div><dt>Fraternity contribution</dt><dd>100/-</dd></div>
+                </dl>
+              </section>
+              <label class="form-consent">
+                <input name="consent" type="checkbox" required>
+                <span>I confirm these details are correct and agree to be contacted about my application.</span>
+              </label>
+              <p class="form-note">Prototype notice: application details and selected file metadata are saved only in this browser on this device. File contents are not uploaded or stored, and applications are not sent to administrators.</p>
+              <button class="primary-button form-submit" type="submit">Submit application</button>
+              <p class="form-status" id="applicationStatus" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+          <aside class="panel membership-info" aria-labelledby="nextStepsTitle">
+            <h2 id="nextStepsTitle">What happens next?</h2>
+            <p>Your application will be saved locally so you can see that it was recorded here. To receive applications centrally or review them across devices, this page needs a secure server connection.</p>
+            <div class="application-summary" id="applicationSummary" hidden></div>
+          </aside>
+        </div>
+      </section>
+      <section class="content" id="discussionPage" aria-labelledby="discussionTitle" hidden>
+        <div class="discussion-intro">
+          <div class="eyebrow">Community feedback</div>
+          <h1 id="discussionTitle">Opinions &amp; Suggestions</h1>
+          <p>Share your opinion or suggestion privately with the community administrator.</p>
+        </div>
+        <div class="discussion-grid">
+          <section class="panel" aria-labelledby="newDiscussionTitle">
+            <div class="panel-heading">
+              <div><h2 id="newDiscussionTitle">Send feedback</h2><div class="heading-sub">Your submission is for administrator review only.</div></div>
+            </div>
+            <form class="discussion-form" id="discussionForm">
+              <div class="form-field">
+                <label for="discussionTopic">Topic</label>
+                <select id="discussionTopic" name="topic">
+                  <option>General</option>
+                  <option>Community ideas</option>
+                  <option>Questions</option>
+                  <option>Recommendations</option>
+                  <option>Events</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="discussionTitleInput">Title</label>
+                <input id="discussionTitleInput" name="title" type="text" maxlength="120" required placeholder="What would you like to suggest?">
+              </div>
+              <div class="form-field">
+                <label for="discussionBodyInput">Message</label>
+                <textarea id="discussionBodyInput" name="body" maxlength="2000" required placeholder="Write your opinion or suggestion..."></textarea>
+              </div>
+              <p class="discussion-note">This submission is not visible to other members. It is saved for administrator review.</p>
+              <button class="primary-button" type="submit">Send to admin</button>
+            </form>
+          </section>
+          <section aria-labelledby="discussionFeedTitle">
+            <div class="panel-heading">
+              <div><h2 id="discussionFeedTitle">Private submission</h2><div class="heading-sub">Other members cannot view this feedback.</div></div>
+            </div>
+            <p class="discussion-status" id="discussionStatus" role="status" aria-live="polite" hidden></p>
+            <div class="panel" style="padding:18px">
+              <p style="margin:0;color:#626b7b;font-size:12px;line-height:1.7">After sending, your opinion or suggestion goes to the administrator for review. It will not appear in a public discussion feed.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="content" id="marriagePage" aria-labelledby="marriageTitle" hidden>
+        <div class="marriage-intro">
+          <div class="eyebrow">Marriage membership</div>
+          <h1 id="marriageTitle">Create your profile</h1>
+          <p>Share the details you choose to help introduce yourself to the community.</p>
+        </div>
+        <div class="marriage-layout">
+          <section class="panel" aria-labelledby="marriageFormTitle">
+            <div class="panel-heading">
+              <div><h2 id="marriageFormTitle">Profile details</h2><div class="heading-sub">All fields are required except the photo.</div></div>
+            </div>
+            <form class="membership-form marriage-form" id="marriageForm">
+              <div class="form-field">
+                <label for="marriageName">Full name</label>
+                <input id="marriageName" name="name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="form-field">
+                <label for="marriageDateOfBirth">Date of birth with time</label>
+                <input id="marriageDateOfBirth" name="dateOfBirth" type="datetime-local" required>
+              </div>
+              <div class="form-field">
+                <label for="marriageHeight">Height (cm)</label>
+                <input id="marriageHeight" name="height" type="number" min="50" max="250" step="1" inputmode="numeric" required>
+              </div>
+              <div class="form-field">
+                <label for="marriageGender">Gender</label>
+                <select id="marriageGender" name="gender" required>
+                  <option value="">Select an option</option>
+                  <option>Woman</option>
+                  <option>Man</option>
+                  <option>Non-binary</option>
+                  <option>Other</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="marriageLocation">Current city / location</label>
+                <input id="marriageLocation" name="location" type="text" maxlength="120" autocomplete="address-level2" required>
+              </div>
+              <div class="form-field">
+                <label for="marriageEducation">Education</label>
+                <input id="marriageEducation" name="education" type="text" maxlength="160" required>
+              </div>
+              <div class="form-field">
+                <label for="marriageOccupation">Occupation</label>
+                <input id="marriageOccupation" name="occupation" type="text" maxlength="160" required>
+              </div>
+              <div class="form-field">
+                <label for="marriageCommunity">Caste</label>
+                <select id="marriageCommunity" name="community" required>
+                  <option value="">Select a caste</option>
+                  <option>Ezhava / Thiyya</option>
+                  <option>Viswakarma</option>
+                  <option>Dheevara</option>
+                  <option>Kusavan</option>
+                  <option>Nadar</option>
+                  <option>Yadava</option>
+                  <option>Kudumbi</option>
+                  <option>Chetty</option>
+                  <option>Devanga</option>
+                  <option>Ezhuthachan</option>
+                  <option>Gounder</option>
+                  <option>Kanisu</option>
+                  <option>Kuruba</option>
+                  <option>Maravan</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="marriageStatus">Marital status</label>
+                <select id="marriageStatus" name="maritalStatus" required>
+                  <option value="">Select an option</option>
+                  <option>Never married</option>
+                  <option>Divorced</option>
+                  <option>Widowed</option>
+                  <option>Separated</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-field full-width">
+                <label for="marriageIntroduction">Short introduction</label>
+                <textarea id="marriageIntroduction" name="introduction" maxlength="1000" required placeholder="Write a short introduction about yourself..."></textarea>
+              </div>
+              <div class="form-field full-width">
+                <label for="marriagePhoto">Photo <span style="font-weight:400">(optional)</span></label>
+                <input id="marriagePhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+                <span class="marriage-photo-help">JPG, PNG, or WebP; maximum file size 1 MB. Photo stays on this device.</span>
+                <img class="marriage-photo-preview" id="marriagePhotoPreview" alt="Selected profile photo preview" hidden>
+              </div>
+              <label class="form-consent">
+                <input name="consent" type="checkbox" required>
+                <span>I consent to saving this profile on this device. I understand it is not sent to or visible to other members.</span>
+              </label>
+              <p class="form-note">Privacy notice: profile details and any photo are stored only in this browser on this device. Do not enter information you do not want saved here.</p>
+              <button class="primary-button form-submit" type="submit">Save profile</button>
+              <p class="form-status" id="marriageStatusMessage" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+          <aside class="panel marriage-guidance" aria-labelledby="marriagePrivacyTitle">
+            <h2 id="marriagePrivacyTitle">Your profile and privacy</h2>
+            <p>This prototype does not publish profiles or send them to the community. Saved details remain in this browser and can be removed from this device at any time.</p>
+            <p>For profiles to be reviewed by the community or shared with other members, the site needs a secure backend and clear consent and privacy controls.</p>
+          </aside>
+        </div>
+        <section class="panel marriage-saved" id="marriageSavedPanel" aria-labelledby="marriageSavedTitle" hidden>
+          <div class="panel-heading"><div><h2 id="marriageSavedTitle">Saved on this device</h2><div class="heading-sub">Only visible in this browser.</div></div></div>
+          <div class="marriage-saved-profile">
+            <img class="marriage-saved-photo" id="marriageSavedPhoto" alt="" hidden>
+            <dl class="marriage-saved-details" id="marriageSavedDetails"></dl>
+            <p class="marriage-saved-intro" id="marriageSavedIntroduction"></p>
+          </div>
+          <button class="secondary-button" id="deleteMarriageProfile" type="button">Delete saved profile</button>
+        </section>
+      </section>
+      <section class="content" id="aboutPage" aria-labelledby="aboutTitle" hidden>
+        <div class="about-intro">
+          <div class="eyebrow">About Us</div>
+          <h1 id="aboutTitle">HAINDAVA SAMUDAYA SAUHRUDA VEDHI (HSSV)</h1>
+          <p lang="ml"><strong>ഹൈന്ദവ സമുദായത്തിന്റെ ഐക്യവും സംസ്കാരവും പൈതൃകവും പങ്കുവെക്കുന്ന കൂട്ടായ്മ.</strong></p>
+        </div>
+        <article class="panel about-content">
+          <p><strong>Haindava Samudaya Sauhruda Vedhi (HSSV)</strong> is a community platform dedicated to bringing people together through friendship, unity, mutual respect and shared cultural values.</p>
+          <p>Our vision is to create a strong and supportive community that celebrates Hindu traditions, preserves our rich cultural heritage and passes our values and customs on to future generations.</p>
+          <p>HSSV provides a common platform for people to connect, share ideas, build meaningful relationships and support one another. We believe that unity, cooperation and collective participation are the foundations of a strong community.</p>
+          <p>Through cultural gatherings, social activities, community initiatives and various welfare-oriented programmes, we aim to strengthen relationships among members and encourage a spirit of belonging and togetherness.</p>
+          <h2>Our Commitment</h2>
+          <ul class="about-commitments">
+            <li><strong>Unity:</strong> Strengthening bonds and togetherness within the community.</li>
+            <li><strong>Culture &amp; Heritage:</strong> Preserving and promoting our traditions, values and cultural identity.</li>
+            <li><strong>Social Welfare:</strong> Encouraging mutual support, care and cooperation among members.</li>
+            <li><strong>Youth &amp; Future Generations:</strong> Inspiring younger generations to understand and appreciate their heritage.</li>
+            <li><strong>Community Development:</strong> Creating opportunities for meaningful participation and collective growth.</li>
+          </ul>
+          <p class="about-closing"><strong>HSSV – Together in Unity, Connected by Culture, Rooted in Heritage.</strong></p>
+          <section class="about-office-bearers" aria-labelledby="aboutOfficeBearersTitle">
+            <h2 id="aboutOfficeBearersTitle">State Office Bearers</h2>
+            <button class="office-bearers-thumbnail" id="aboutOfficeBearersOpen" type="button" aria-label="View State Office Bearers in large size">
+              <img src="WhatsApp Image 2026-12-02 at 11.56.40 AM.jpeg" alt="Hindu Samudaya Souharda Vedi Youth Wing state office bearers">
+              <span>Tap to enlarge</span>
+            </button>
+          </section>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div class="office-bearers-modal" id="officeBearersModal" role="dialog" aria-modal="true" aria-labelledby="officeBearersModalTitle" hidden>
+    <button class="office-bearers-close" id="officeBearersClose" type="button" aria-label="Close enlarged image">&times;</button>
+    <h2 id="officeBearersModalTitle">State Office Bearers</h2>
+    <img
+      src="WhatsApp Image 2026-12-02 at 11.56.40 AM.jpeg"
+      alt="Hindu Samudaya Souharda Vedi Youth Wing state office bearers"
+    >
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const eventCards = Array.from(document.querySelectorAll(".event-card"));
+    const emptyState = document.getElementById("emptyState");
+    const toast = document.getElementById("toast");
+    const overviewPage = document.getElementById("overviewPage");
+    const membershipPage = document.getElementById("membershipPage");
+    const discussionPage = document.getElementById("discussionPage");
+    const marriagePage = document.getElementById("marriagePage");
+    const aboutPage = document.getElementById("aboutPage");
+    const membershipForm = document.getElementById("membershipForm");
+    const applicationStatus = document.getElementById("applicationStatus");
+    const applicationSummary = document.getElementById("applicationSummary");
+    const marriageForm = document.getElementById("marriageForm");
+    const marriagePhotoInput = document.getElementById("marriagePhoto");
+    const marriagePhotoPreview = document.getElementById("marriagePhotoPreview");
+    const marriageStatusMessage = document.getElementById("marriageStatusMessage");
+    const marriageSavedPanel = document.getElementById("marriageSavedPanel");
+    const marriageSavedPhoto = document.getElementById("marriageSavedPhoto");
+    const sidebar = document.querySelector(".sidebar");
+    const main = document.querySelector(".main");
+    const sidebarBrand = document.getElementById("sidebarBrand");
+    const sidebarLogoToggle = document.getElementById("sidebarLogoToggle");
+    const marriageSavedDetails = document.getElementById("marriageSavedDetails");
+    const marriageSavedIntroduction = document.getElementById("marriageSavedIntroduction");
+    const discussionForm = document.getElementById("discussionForm");
+    const discussionFeed = document.getElementById("discussionFeed");
+    const discussionStatus = document.getElementById("discussionStatus");
+    const notificationButton = document.getElementById("notificationButton");
+    const notificationPanel = document.getElementById("notificationPanel");
+    const notificationList = document.getElementById("notificationList");
+    const notificationDot = document.getElementById("notificationDot");
+    const notificationStorageKey = "hssvReadNotifications";
+    const membershipStorageKey = "hssvMembershipApplication";
+    const marriageStorageKey = "hssvMarriageProfile";
+    const discussionStorageKey = "hssvDiscussionPosts";
+    const adminActivitiesStorageKey = "hssvAdminActivities";
+    const adminAnnouncementsStorageKey = "hssvAdminAnnouncements";
+    let marriageProfile = null;
+    let selectedMarriagePhotoData = "";
+    let marriagePhotoReadId = 0;
+    let discussionPosts = [];
+    let discussionStorageReady = true;
+    let readNotificationKeys = new Set();
+    let toastTimer;
+
+    function filterEvents() {
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      let visible = 0;
+      eventCards.forEach((card) => {
+        const matchesText = card.dataset.search.includes(query);
+        const matchesCategory = category === "all" || card.dataset.category === category;
+        card.hidden = !matchesText || !matchesCategory;
+        if (!card.hidden) visible += 1;
+      });
+      emptyState.hidden = visible !== 0;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+    }
+
+    function showApplicationStatus(message, isError) {
+      applicationStatus.textContent = message;
+      applicationStatus.classList.toggle("error", isError);
+      applicationStatus.hidden = false;
+    }
+
+    function showDiscussionStatus(message, isError) {
+      discussionStatus.textContent = message;
+      discussionStatus.classList.toggle("error", isError);
+      discussionStatus.hidden = message.length === 0;
+    }
+
+    function isValidDiscussionPost(post) {
+      return post
+        && typeof post.id === "string"
+        && typeof post.title === "string"
+        && typeof post.topic === "string"
+        && typeof post.body === "string"
+        && typeof post.author === "string"
+        && typeof post.createdAt === "string"
+        && Array.isArray(post.replies)
+        && post.replies.every((reply) => reply
+          && typeof reply.author === "string"
+          && typeof reply.body === "string"
+          && typeof reply.createdAt === "string");
+    }
+
+    function formatDiscussionDate(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? "Date unavailable"
+        : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date);
+    }
+
+    function createDiscussionReply(reply) {
+      const item = document.createElement("article");
+      item.className = "discussion-reply";
+      const author = document.createElement("strong");
+      author.textContent = reply.author;
+      const date = document.createElement("time");
+      date.dateTime = reply.createdAt;
+      date.textContent = formatDiscussionDate(reply.createdAt);
+      const body = document.createElement("p");
+      body.textContent = reply.body;
+      item.append(author, date, body);
+      return item;
+    }
+
+    function createDiscussionCard(post) {
+      const card = document.createElement("article");
+      card.className = "panel discussion-post";
+
+      const heading = document.createElement("div");
+      heading.className = "discussion-post-heading";
+      const title = document.createElement("h3");
+      title.textContent = post.title;
+      const topic = document.createElement("span");
+      topic.className = "discussion-topic";
+      topic.textContent = post.topic;
+      heading.append(title, topic);
+
+      const meta = document.createElement("div");
+      meta.className = "discussion-meta";
+      meta.textContent = `${post.author} · ${formatDiscussionDate(post.createdAt)}`;
+      const body = document.createElement("p");
+      body.className = "discussion-body";
+      body.textContent = post.body;
+      card.append(heading, meta, body);
+
+      if (post.replies.length > 0) {
+        const replies = document.createElement("div");
+        replies.className = "discussion-replies";
+        post.replies.forEach((reply) => replies.append(createDiscussionReply(reply)));
+        card.append(replies);
+      }
+
+      const replyForm = document.createElement("form");
+      replyForm.className = "reply-form";
+      replyForm.dataset.postId = post.id;
+      const replyInput = document.createElement("textarea");
+      replyInput.name = "reply";
+      replyInput.required = true;
+      replyInput.maxLength = 1000;
+      replyInput.setAttribute("aria-label", `Reply to ${post.title}`);
+      replyInput.placeholder = "Write a reply...";
+      const replyButton = document.createElement("button");
+      replyButton.type = "submit";
+      replyButton.textContent = "Reply";
+      replyForm.append(replyInput, replyButton);
+      card.append(replyForm);
+      return card;
+    }
+
+    function renderDiscussions() {
+      discussionFeed.replaceChildren();
+      if (!discussionStorageReady) {
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "discussion-empty";
+        errorMessage.textContent = "Discussions could not be loaded. Please check the message above.";
+        discussionFeed.append(errorMessage);
+        return;
+      }
+      if (discussionPosts.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "discussion-empty";
+        emptyMessage.textContent = "No discussions yet. Start the first conversation with your community.";
+        discussionFeed.append(emptyMessage);
+        return;
+      }
+      discussionPosts.forEach((post) => discussionFeed.append(createDiscussionCard(post)));
+    }
+
+    function loadDiscussions() {
+      try {
+        const savedPosts = window.localStorage.getItem(discussionStorageKey);
+        const parsedPosts = savedPosts ? JSON.parse(savedPosts) : [];
+        if (!Array.isArray(parsedPosts) || !parsedPosts.every(isValidDiscussionPost)) {
+          throw new Error("Saved discussion data has an invalid format.");
+        }
+        discussionPosts = parsedPosts;
+        discussionStorageReady = true;
+        showDiscussionStatus("", false);
+      } catch (error) {
+        discussionPosts = [];
+        discussionStorageReady = false;
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showDiscussionStatus(`Could not load discussions from this browser.${detail}`, true);
+      }
+      renderDiscussions();
+    }
+
+    function saveDiscussionPosts(posts) {
+      try {
+        window.localStorage.setItem(discussionStorageKey, JSON.stringify(posts));
+        return true;
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showDiscussionStatus(`Could not save your discussion in this browser.${detail}`, true);
+        return false;
+      }
+    }
+
+    function showMarriageStatus(message, isError) {
+      marriageStatusMessage.textContent = message;
+      marriageStatusMessage.classList.toggle("error", isError);
+      marriageStatusMessage.hidden = message.length === 0;
+    }
+
+    function isValidMarriageProfile(profile) {
+      const requiredStrings = ["name", "gender", "location", "education", "occupation", "community", "maritalStatus", "introduction"];
+      const hasRequiredStrings = profile
+        && requiredStrings.every((key) => typeof profile[key] === "string" && profile[key].trim().length > 0);
+      const dateOfBirthIsValid = profile
+        && typeof profile.dateOfBirth === "string"
+        && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(profile.dateOfBirth)
+        && Number.isFinite(new Date(profile.dateOfBirth).getTime())
+        && new Date(profile.dateOfBirth).getTime() <= Date.now();
+      const photoDataIsValid = profile
+        && (profile.photoData === ""
+          || (typeof profile.photoData === "string"
+            && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(profile.photoData)));
+      return hasRequiredStrings
+        && dateOfBirthIsValid
+        && Number.isInteger(profile.height)
+        && profile.height >= 50
+        && profile.height <= 250
+        && photoDataIsValid;
+    }
+
+    function formatDateOfBirth(value) {
+      const date = new Date(value);
+      return date.toLocaleString([], {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function setMarriagePhotoPreview(photoData) {
+      if (photoData) {
+        marriagePhotoPreview.src = photoData;
+        marriagePhotoPreview.hidden = false;
+      } else {
+        marriagePhotoPreview.removeAttribute("src");
+        marriagePhotoPreview.hidden = true;
+      }
+    }
+
+    function renderMarriageProfile(profile) {
+      marriageSavedDetails.replaceChildren();
+      const details = [
+        ["Name", profile.name],
+        ["Date of birth", formatDateOfBirth(profile.dateOfBirth)],
+        ["Height", `${profile.height} cm`],
+        ["Gender", profile.gender],
+        ["Location", profile.location],
+        ["Education", profile.education],
+        ["Occupation", profile.occupation],
+        ["Caste", profile.community],
+        ["Marital status", profile.maritalStatus]
+      ];
+      details.forEach(([label, value]) => {
+        const item = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        description.textContent = value;
+        item.append(term, description);
+        marriageSavedDetails.append(item);
+      });
+
+      if (profile.photoData) {
+        marriageSavedPhoto.src = profile.photoData;
+        marriageSavedPhoto.hidden = false;
+      } else {
+        marriageSavedPhoto.removeAttribute("src");
+        marriageSavedPhoto.hidden = true;
+      }
+      marriageSavedIntroduction.textContent = profile.introduction;
+      marriageSavedPanel.hidden = false;
+      marriageForm.elements.name.value = profile.name;
+      marriageForm.elements.dateOfBirth.value = profile.dateOfBirth;
+      marriageForm.elements.height.value = String(profile.height);
+      marriageForm.elements.gender.value = profile.gender;
+      marriageForm.elements.location.value = profile.location;
+      marriageForm.elements.education.value = profile.education;
+      marriageForm.elements.occupation.value = profile.occupation;
+      marriageForm.elements.community.value = profile.community;
+      marriageForm.elements.maritalStatus.value = profile.maritalStatus;
+      marriageForm.elements.introduction.value = profile.introduction;
+      marriageForm.elements.consent.checked = true;
+      setMarriagePhotoPreview(profile.photoData);
+    }
+
+    function loadMarriageProfile() {
+      try {
+        const savedProfile = window.localStorage.getItem(marriageStorageKey);
+        if (!savedProfile) {
+          marriageProfile = null;
+          marriageSavedPanel.hidden = true;
+          showMarriageStatus("", false);
+          return;
+        }
+
+        const profile = JSON.parse(savedProfile);
+        if (!isValidMarriageProfile(profile)) {
+          throw new Error("Saved profile data has an invalid format.");
+        }
+        marriageProfile = profile;
+        showMarriageStatus("", false);
+        renderMarriageProfile(profile);
+      } catch (error) {
+        marriageProfile = null;
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showMarriageStatus(`Could not load the saved profile from this browser.${detail}`, true);
+      }
+    }
+
+    function readAdminCollection(key, validator, label) {
+      const stored = window.localStorage.getItem(key);
+      const records = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(records) || !records.every(validator)) {
+        throw new Error(`${label} data has an invalid format.`);
+      }
+      return records;
+    }
+
+    function isAdminActivity(record) {
+      return record
+        && typeof record.id === "string"
+        && typeof record.title === "string"
+        && ["Social", "Wellness", "Community"].includes(record.category)
+        && typeof record.date === "string"
+        && typeof record.time === "string"
+        && typeof record.location === "string";
+    }
+
+    function isAdminAnnouncement(record) {
+      return record
+        && typeof record.id === "string"
+        && typeof record.title === "string"
+        && typeof record.body === "string"
+        && typeof record.createdAt === "string";
+    }
+
+    function collectNotifications() {
+      const announcements = Array.from(document.querySelectorAll("#announcementList .announce")).map((item) => {
+        const title = item.querySelector(".announce-title")?.textContent.trim() || "Community announcement";
+        const detail = item.querySelector(".announce-copy")?.textContent.trim() || "";
+        const time = item.querySelector(".announce-time")?.textContent.trim() || "";
+        return { key: `announcement:${title}`, type: "Announcement", title, detail, time, target: item };
+      });
+      const activities = Array.from(document.querySelectorAll("#eventList .event-card")).map((item) => {
+        const title = item.querySelector(".event-title")?.textContent.trim() || "Community activity";
+        const detail = Array.from(item.querySelectorAll(".event-meta span"))
+          .map((part) => part.textContent.trim())
+          .filter(Boolean)
+          .join(" · ");
+        const date = item.querySelector(".date-tile")?.textContent.trim() || "";
+        const key = `activity:${item.dataset.search || `${title}:${date}`}`;
+        return { key, type: "Activity", title, detail, time: date, target: item };
+      });
+      return [...announcements, ...activities];
+    }
+
+    function persistReadNotifications() {
+      try {
+        window.localStorage.setItem(notificationStorageKey, JSON.stringify(Array.from(readNotificationKeys)));
+        return true;
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showToast(`Could not save notification read status.${detail}`);
+        return false;
+      }
+    }
+
+    function renderNotifications() {
+      const items = collectNotifications();
+      const unreadCount = items.filter((item) => !readNotificationKeys.has(item.key)).length;
+      notificationDot.hidden = unreadCount === 0;
+      notificationButton.setAttribute("aria-label", unreadCount
+        ? `Notifications, ${unreadCount} unread`
+        : "Notifications");
+      notificationList.replaceChildren();
+
+      if (items.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "notification-empty";
+        empty.textContent = "You’re all caught up. New announcements and activities will appear here.";
+        notificationList.append(empty);
+        return;
+      }
+
+      items.forEach((item) => {
+        const unread = !readNotificationKeys.has(item.key);
+        const entry = document.createElement("button");
+        entry.className = "notification-item";
+        entry.type = "button";
+        entry.dataset.notificationKey = item.key;
+        entry.dataset.notificationKind = item.type.toLowerCase();
+        entry.dataset.notificationTitle = item.title;
+        entry.dataset.unread = String(unread);
+        const heading = document.createElement("strong");
+        heading.textContent = `${item.type}: ${item.title}`;
+        const detail = document.createElement("span");
+        detail.textContent = item.detail;
+        const time = document.createElement("time");
+        time.textContent = item.time;
+        entry.append(heading, detail, time);
+        notificationList.append(entry);
+      });
+    }
+
+    function loadReadNotifications() {
+      try {
+        const saved = window.localStorage.getItem(notificationStorageKey);
+        const parsed = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(parsed) || !parsed.every((key) => typeof key === "string")) {
+          throw new Error("Saved notification status has an invalid format.");
+        }
+        readNotificationKeys = new Set(parsed);
+      } catch (error) {
+        readNotificationKeys = new Set();
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showToast(`Could not load notification read status.${detail}`);
+      }
+      renderNotifications();
+    }
+
+    function setNotificationsOpen(open) {
+      notificationPanel.hidden = !open;
+      notificationButton.setAttribute("aria-expanded", String(open));
+    }
+
+    notificationButton.addEventListener("click", () => {
+      setNotificationsOpen(notificationPanel.hidden);
+    });
+
+    document.getElementById("markNotificationsRead").addEventListener("click", () => {
+      collectNotifications().forEach((item) => readNotificationKeys.add(item.key));
+      if (persistReadNotifications()) renderNotifications();
+    });
+
+    notificationList.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const item = event.target.closest(".notification-item");
+      if (!item) return;
+      readNotificationKeys.add(item.dataset.notificationKey);
+      if (!persistReadNotifications()) return;
+      renderNotifications();
+      setNotificationsOpen(false);
+      document.querySelector('.nav-link[data-page="overview"]').click();
+      window.requestAnimationFrame(() => {
+        const selector = item.dataset.notificationKind === "announcement" ? "#announcementList .announce" : "#eventList .event-card";
+        const target = Array.from(document.querySelectorAll(selector)).find((candidate) => (
+          candidate.querySelector(item.dataset.notificationKind === "announcement" ? ".announce-title" : ".event-title")
+            ?.textContent.trim() === item.dataset.notificationTitle
+        ));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (!event.target.closest(".notification-control")) setNotificationsOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !notificationPanel.hidden) {
+        setNotificationsOpen(false);
+        notificationButton.focus();
+      }
+    });
+
+    function renderDashboardActivities(activities) {
+      document.querySelectorAll(".event-card[data-admin-created]").forEach((card) => card.remove());
+      eventCards.splice(0, eventCards.length, ...document.querySelectorAll(".event-card:not([data-admin-created])"));
+      const eventList = document.getElementById("eventList");
+      const emptyStateElement = document.getElementById("emptyState");
+      activities.forEach((activity) => {
+        const date = new Date(`${activity.date}T12:00:00`);
+        const card = document.createElement("article");
+        card.className = "event-card";
+        card.dataset.adminCreated = "true";
+        card.dataset.category = activity.category;
+        card.dataset.search = `${activity.title} ${activity.location} ${activity.category}`.toLowerCase();
+
+        const dateTile = document.createElement("div");
+        dateTile.className = "date-tile";
+        const month = document.createElement("span");
+        month.textContent = new Intl.DateTimeFormat(undefined, { month: "short" }).format(date);
+        const day = document.createElement("strong");
+        day.textContent = String(date.getDate());
+        dateTile.append(month, day);
+
+        const details = document.createElement("div");
+        const title = document.createElement("h3");
+        title.className = "event-title";
+        title.textContent = activity.title;
+        const meta = document.createElement("div");
+        meta.className = "event-meta";
+        const time = document.createElement("span");
+        time.textContent = activity.time;
+        const location = document.createElement("span");
+        location.textContent = activity.location;
+        meta.append(time, location);
+        details.append(title, meta);
+
+        const action = document.createElement("div");
+        action.className = "event-action";
+        const join = document.createElement("button");
+        join.className = "join-button";
+        join.type = "button";
+        join.setAttribute("aria-pressed", "false");
+        join.textContent = "Join event";
+        join.addEventListener("click", () => {
+          const joined = join.getAttribute("aria-pressed") !== "true";
+          join.setAttribute("aria-pressed", String(joined));
+          join.textContent = joined ? "Going ✓" : "Join event";
+          join.classList.toggle("joined", joined);
+        });
+        action.append(join);
+        card.append(dateTile, details, action);
+        eventList.insertBefore(card, emptyStateElement);
+        eventCards.push(card);
+      });
+      filterEvents();
+      renderNotifications();
+    }
+
+    function renderDashboardAnnouncements(announcements) {
+      const list = document.getElementById("announcementList");
+      list.querySelectorAll("[data-admin-announcement]").forEach((item) => item.remove());
+      announcements.forEach((announcement) => {
+        const item = document.createElement("article");
+        item.className = "announce";
+        item.dataset.adminAnnouncement = "true";
+        const icon = document.createElement("span");
+        icon.className = "announce-icon";
+        icon.textContent = "!";
+        const details = document.createElement("div");
+        const title = document.createElement("h3");
+        title.className = "announce-title";
+        title.textContent = announcement.title;
+        const body = document.createElement("p");
+        body.className = "announce-copy";
+        body.textContent = announcement.body;
+        const timestamp = document.createElement("div");
+        timestamp.className = "announce-time";
+        timestamp.textContent = `Community admin · ${formatDiscussionDate(announcement.createdAt)}`;
+        details.append(title, body, timestamp);
+        item.append(icon, details);
+        list.prepend(item);
+      });
+      renderNotifications();
+    }
+
+    function readMarriagePhoto(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener("load", () => {
+          if (typeof reader.result === "string") {
+            resolve(reader.result);
+          } else {
+            reject(new Error("The selected photo could not be read."));
+          }
+        }, { once: true });
+        reader.addEventListener("error", () => {
+          reject(reader.error || new Error("The selected photo could not be read."));
+        }, { once: true });
+        reader.readAsDataURL(file);
+      });
+    }
+
+    marriagePhotoInput.addEventListener("change", async () => {
+      const file = marriagePhotoInput.files[0];
+      const readId = ++marriagePhotoReadId;
+      selectedMarriagePhotoData = "";
+      if (!file) {
+        setMarriagePhotoPreview(marriageProfile ? marriageProfile.photoData : "");
+        return;
+      }
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 1024 * 1024) {
+        marriagePhotoInput.value = "";
+        setMarriagePhotoPreview(marriageProfile ? marriageProfile.photoData : "");
+        showMarriageStatus("Choose a JPG, PNG, or WebP photo no larger than 1 MB.", true);
+        return;
+      }
+      try {
+        const photoData = await readMarriagePhoto(file);
+        if (readId === marriagePhotoReadId) {
+          selectedMarriagePhotoData = photoData;
+          setMarriagePhotoPreview(photoData);
+          showMarriageStatus("", false);
+        }
+      } catch (error) {
+        if (readId === marriagePhotoReadId) {
+          const detail = error instanceof Error ? ` ${error.message}` : "";
+          showMarriageStatus(`Could not load the selected photo.${detail}`, true);
+        }
+      }
+    });
+
+    marriageForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!marriageForm.reportValidity()) {
+        return;
+      }
+
+      const formData = new FormData(marriageForm);
+      const photoFile = marriagePhotoInput.files[0];
+      let photoData = marriageProfile ? marriageProfile.photoData : "";
+      if (photoFile) {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(photoFile.type) || photoFile.size > 1024 * 1024) {
+          showMarriageStatus("Choose a JPG, PNG, or WebP photo no larger than 1 MB.", true);
+          return;
+        }
+        try {
+          photoData = selectedMarriagePhotoData || await readMarriagePhoto(photoFile);
+        } catch (error) {
+          const detail = error instanceof Error ? ` ${error.message}` : "";
+          showMarriageStatus(`Could not read the selected photo.${detail}`, true);
+          return;
+        }
+      }
+
+      const profile = {
+        name: formData.get("name").trim(),
+        dateOfBirth: formData.get("dateOfBirth"),
+        height: Number(formData.get("height")),
+        gender: formData.get("gender"),
+        location: formData.get("location").trim(),
+        education: formData.get("education").trim(),
+        occupation: formData.get("occupation").trim(),
+        community: formData.get("community"),
+        maritalStatus: formData.get("maritalStatus"),
+        introduction: formData.get("introduction").trim(),
+        photoData
+      };
+      if (!isValidMarriageProfile(profile)) {
+        showMarriageStatus("Please check the date of birth and enter a height between 50 and 250 cm.", true);
+        return;
+      }
+
+      try {
+        window.localStorage.setItem(marriageStorageKey, JSON.stringify(profile));
+        marriageProfile = profile;
+        marriagePhotoInput.value = "";
+        selectedMarriagePhotoData = "";
+        renderMarriageProfile(profile);
+        showMarriageStatus("Your profile has been saved on this device only. It has not been shared with anyone.", false);
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showMarriageStatus(`Could not save your profile in this browser.${detail}`, true);
+      }
+    });
+
+    document.getElementById("deleteMarriageProfile").addEventListener("click", () => {
+      try {
+        window.localStorage.removeItem(marriageStorageKey);
+        marriageProfile = null;
+        marriageSavedPanel.hidden = true;
+        marriageForm.reset();
+        marriagePhotoInput.value = "";
+        selectedMarriagePhotoData = "";
+        setMarriagePhotoPreview("");
+        showMarriageStatus("Your saved profile has been deleted from this browser.", false);
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showMarriageStatus(`Could not delete the saved profile from this browser.${detail}`, true);
+      }
+    });
+
+    function loadSavedApplication() {
+      try {
+        const savedApplication = window.localStorage.getItem(membershipStorageKey);
+        if (!savedApplication) {
+          applicationSummary.hidden = true;
+          return;
+        }
+
+        const parsedApplications = JSON.parse(savedApplication);
+        const applications = Array.isArray(parsedApplications) ? parsedApplications : [parsedApplications];
+        if (!applications.every((application) =>
+          application && typeof application.name === "string" && application.name
+        )) {
+          throw new Error("The saved application has an invalid format.");
+        }
+        if (!applications.length) {
+          applicationSummary.hidden = true;
+          return;
+        }
+        const applicationCount = applications.length;
+        applicationSummary.textContent = `${applicationCount} Samashwasam application${applicationCount === 1 ? "" : "s"} saved in this browser; they have not been sent to administrators.`;
+        applicationSummary.hidden = false;
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showApplicationStatus(`Could not read the saved application.${detail}`, true);
+      }
+    }
+
+    function setSidebarClosed(closed) {
+      sidebar.classList.toggle("closed", closed);
+      main.classList.toggle("sidebar-closed", closed);
+      sidebarBrand.setAttribute("aria-expanded", String(!closed));
+      sidebarLogoToggle.classList.toggle("visible", closed);
+      sidebarLogoToggle.setAttribute("aria-expanded", String(closed));
+      sidebarLogoToggle.setAttribute("aria-label", closed ? "Open navigation" : "Close navigation");
+    }
+
+    sidebarBrand.addEventListener("click", () => setSidebarClosed(true));
+    sidebarLogoToggle.addEventListener("click", () => setSidebarClosed(false));
+    setSidebarClosed(false);
+
+    document.querySelectorAll(".nav-link[data-page]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const page = link.dataset.page;
+        overviewPage.hidden = page !== "overview";
+        membershipPage.hidden = page !== "membership";
+        discussionPage.hidden = page !== "discussion";
+        marriagePage.hidden = page !== "marriage";
+        aboutPage.hidden = page !== "about";
+        document.getElementById("breadcrumbCurrent").textContent = {
+          overview: "Overview",
+          membership: "Samashwasam",
+          discussion: "Opinions & Suggestions",
+          marriage: "Marriage Membership",
+          about: "About"
+        }[page];
+        document.getElementById("activitySearch").hidden = page !== "overview";
+
+        document.querySelectorAll(".nav-link[data-page]").forEach((navLink) => {
+          const isActive = navLink === link;
+          navLink.classList.toggle("active", isActive);
+          if (isActive) {
+            navLink.setAttribute("aria-current", "page");
+          } else {
+            navLink.removeAttribute("aria-current");
+          }
+        });
+
+        if (page === "membership") {
+          loadSavedApplication();
+        }
+        if (page === "marriage") {
+          loadMarriageProfile();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    discussionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!discussionForm.reportValidity() || !discussionStorageReady) {
+        return;
+      }
+
+      const formData = new FormData(discussionForm);
+      const title = formData.get("title").trim();
+      const body = formData.get("body").trim();
+      if (!title || !body) {
+        showDiscussionStatus("Add a title and message before posting.", true);
+        return;
+      }
+
+      const newPost = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        title,
+        topic: formData.get("topic"),
+        body,
+        author: "Jordan Davis",
+        createdAt: new Date().toISOString(),
+        replies: []
+      };
+      const nextPosts = [newPost, ...discussionPosts];
+      if (saveDiscussionPosts(nextPosts)) {
+        discussionPosts = nextPosts;
+        discussionForm.reset();
+        showDiscussionStatus("Your opinion or suggestion was sent to the admin. It is not visible to other members.", false);
+      }
+    });
+
+    membershipForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!membershipForm.reportValidity()) {
+        return;
+      }
+
+      const formData = new FormData(membershipForm);
+      const passportPhotoFile = membershipForm.elements.passportPhoto.files[0];
+      const birthOrSslcFile = membershipForm.elements.birthOrSslcCertificate.files[0];
+      const paymentProofFile = membershipForm.elements.paymentProof.files[0];
+      if (!passportPhotoFile || !["image/jpeg", "image/png", "image/webp"].includes(passportPhotoFile.type)) {
+        showApplicationStatus("Choose a JPG, PNG, or WebP passport-size photo.", true);
+        return;
+      }
+      if (!birthOrSslcFile || !["application/pdf", "image/jpeg", "image/png"].includes(birthOrSslcFile.type)) {
+        showApplicationStatus("Choose a birth certificate or SSLC certificate as a PDF, JPG, or PNG.", true);
+        return;
+      }
+      if (!paymentProofFile || !["application/pdf", "image/jpeg", "image/png"].includes(paymentProofFile.type)) {
+        showApplicationStatus("Choose payment proof as a PDF, JPG, or PNG.", true);
+        return;
+      }
+      const application = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        applicationDate: formData.get("applicationDate"),
+        enrolledBy: formData.get("enrolledBy").trim(),
+        name: formData.get("name").trim(),
+        email: formData.get("email").trim(),
+        phone: formData.get("phone").trim(),
+        gender: formData.get("gender"),
+        age: Number(formData.get("age")),
+        dateOfBirth: formData.get("dateOfBirth"),
+        address: formData.get("address").trim(),
+        caste: formData.get("caste").trim(),
+        familyMembers: Number(formData.get("familyMembers")),
+        ageCategories: formData.getAll("ageCategories"),
+        religion: formData.get("religion"),
+        education: formData.getAll("education"),
+        occupation: formData.getAll("occupation"),
+        healthCondition: formData.get("healthCondition").trim(),
+        alternateContact: formData.get("alternateContact").trim(),
+        aadhaar: (() => {
+          const file = membershipForm.elements.aadhaar.files[0];
+          return file ? { name: file.name, type: file.type, size: file.size } : null;
+        })(),
+        passportPhoto: {
+          name: passportPhotoFile.name,
+          type: passportPhotoFile.type,
+          size: passportPhotoFile.size
+        },
+        birthOrSslcCertificate: {
+          name: birthOrSslcFile.name,
+          type: birthOrSslcFile.type,
+          size: birthOrSslcFile.size
+        },
+        paymentProof: {
+          name: paymentProofFile.name,
+          type: paymentProofFile.type,
+          size: paymentProofFile.size
+        },
+        nomineeName: formData.get("nomineeName").trim(),
+        nomineeRelationship: formData.get("nomineeRelationship").trim(),
+        nomineeDateOfBirth: formData.get("nomineeDateOfBirth"),
+        nomineeAge: Number(formData.get("nomineeAge")),
+        nomineePhone: formData.get("nomineePhone").trim(),
+        nomineeAddress: formData.get("nomineeAddress").trim(),
+        savedAt: new Date().toISOString()
+      };
+
+      try {
+        const savedApplications = window.localStorage.getItem(membershipStorageKey);
+        let applications = [];
+        if (savedApplications) {
+          const parsedApplications = JSON.parse(savedApplications);
+          applications = Array.isArray(parsedApplications) ? parsedApplications : [parsedApplications];
+          if (!applications.every((saved) =>
+            saved && typeof saved.name === "string" && typeof saved.email === "string"
+          )) {
+            throw new Error("Saved applications have an invalid format.");
+          }
+        }
+        applications.push(application);
+        window.localStorage.setItem(membershipStorageKey, JSON.stringify(applications));
+        showApplicationStatus("Your application has been saved in this browser. It has not been sent to administrators.", false);
+        loadSavedApplication();
+        membershipForm.reset();
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : "";
+        showApplicationStatus(`Could not save your application in this browser.${detail}`, true);
+      }
+    });
+
+    searchInput.addEventListener("input", filterEvents);
+    categoryFilter.addEventListener("change", filterEvents);
+
+    document.querySelectorAll(".join-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const joined = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(joined));
+        button.textContent = joined ? "Going ✓" : "Join event";
+        button.classList.toggle("joined", joined);
+        const title = button.closest(".event-card").querySelector(".event-title").textContent;
+        showToast(joined ? `You’re on the list for ${title}.` : `You’ve left ${title}.`);
+      });
+    });
+
+    document.querySelectorAll(".notice-action").forEach((button) => {
+      button.addEventListener("click", () => showToast("Thanks for your interest! This community feature is coming soon."));
+    });
+
+    loadReadNotifications();
+
+    try {
+      renderDashboardActivities(readAdminCollection(adminActivitiesStorageKey, isAdminActivity, "Activity"));
+    } catch (error) {
+      const detail = error instanceof Error ? ` ${error.message}` : "";
+      showToast(`Could not load community activities.${detail}`);
+    }
+
+    try {
+      renderDashboardAnnouncements(readAdminCollection(adminAnnouncementsStorageKey, isAdminAnnouncement, "Announcement"));
+    } catch (error) {
+      const detail = error instanceof Error ? ` ${error.message}` : "";
+      showToast(`Could not load community announcements.${detail}`);
+    }
+
+    const aboutOfficeBearersOpen = document.getElementById("aboutOfficeBearersOpen");
+    const officeBearersModal = document.getElementById("officeBearersModal");
+    const officeBearersClose = document.getElementById("officeBearersClose");
+    let officeBearersTrigger;
+
+    function closeOfficeBearers() {
+      officeBearersModal.hidden = true;
+      document.body.style.overflow = "";
+      if (officeBearersTrigger) officeBearersTrigger.focus();
+    }
+
+    function openOfficeBearers(event) {
+      officeBearersTrigger = event.currentTarget;
+      officeBearersModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      officeBearersClose.focus();
+    }
+
+    aboutOfficeBearersOpen.addEventListener("click", openOfficeBearers);
+    officeBearersClose.addEventListener("click", closeOfficeBearers);
+    officeBearersModal.addEventListener("click", (event) => {
+      if (event.target === officeBearersModal) closeOfficeBearers();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !officeBearersModal.hidden) closeOfficeBearers();
+    });
+  </script>
+</body>
+</html>
